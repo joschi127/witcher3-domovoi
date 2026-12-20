@@ -3,6 +3,8 @@
 For developers and AI coding agents. Agent entry files (`CLAUDE.md`, `AGENTS.md`) only point here.
 
 - **Language:** code, comments, documentation, commit messages and in-game strings are English.
+- **Scope:** Domovoi only does what the player could do by hand in the same situation. No changes
+  to game rules, balance or economy.
 - **Hooks:** only annotations (`@wrapMethod`, `@addMethod`, `@addField`). Do not override game script
   files; that would require Script Merger and break with game patches.
 - **Toggles:** every feature has its own switch in the mod menu. Read settings at run time.

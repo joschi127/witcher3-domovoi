@@ -168,3 +168,58 @@ function OnPlayerTickTimer( deltaTime : float )
 	}
 	return result;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Inventory: a "Domovoi: tidy up" button hint (gamepad R3, keyboard T)
+// ---------------------------------------------------------------------------------------------
+
+@wrapMethod( CR4MenuBase )
+function SetButtons()
+{
+	var binding : SKeyBinding;
+
+	if ( (CR4InventoryMenu)this && Domovoi_IsOn( 'DomovoiInventoryButton' ) )
+	{
+		binding.Gamepad_NavCode = "gamepad_R3";
+		binding.Keyboard_KeyCode = (int)IK_T;
+		binding.LocalizationKey = "Domovoi: tidy up";
+		binding.IsLocalized = true;
+		binding.Enabled = true;
+		m_defaultInputBindings.PushBack( binding );
+	}
+	wrappedMethod();
+}
+
+@wrapMethod( CR4InventoryMenu )
+function OnInputHandled( NavCode : string, KeyCode : int, ActionId : int )
+{
+	var result : bool;
+	var text : string;
+
+	if ( Domovoi_IsOn( 'DomovoiInventoryButton' ) && ( NavCode == "gamepad_R3" || KeyCode == (int)IK_T ) )
+	{
+		text = Domovoi_TidyInInventory();
+		if ( Domovoi_IsSet( 'DomovoiTestTidy' ) )
+		{
+			theGame.GetInGameConfigWrapper().SetVarValue( 'Domovoi', 'DomovoiTestResult', "inventory button: " + text );
+			theGame.SaveUserSettings();
+		}
+		return true;
+	}
+	result = wrappedMethod( NavCode, KeyCode, ActionId );
+	return result;
+}
+
+// Tidy up while the inventory is open, then rebuild what it shows.
+@addMethod( CR4InventoryMenu )
+function Domovoi_TidyInInventory() : string
+{
+	var text : string;
+
+	text = Domovoi_Tidy( false );
+	UpdateData();
+	UpdateAllItemData();
+	UpdateHorsePaperdoll();
+	OnPlaySoundEvent( "gui_global_switch" );
+	return text;
+}

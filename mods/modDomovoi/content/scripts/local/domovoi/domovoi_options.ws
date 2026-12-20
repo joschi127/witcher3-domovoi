@@ -68,6 +68,7 @@ function Domovoi_WriteDefaults()
 
 	config = theGame.GetInGameConfigWrapper();
 	switches.PushBack( 'DomovoiOnMeditation' );
+	switches.PushBack( 'DomovoiInventoryButton' );
 	switches.PushBack( 'DomovoiEquip' );
 	switches.PushBack( 'DomovoiHorse' );
 	switches.PushBack( 'DomovoiRunes' );

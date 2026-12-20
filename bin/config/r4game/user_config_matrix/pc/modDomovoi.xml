@@ -4,6 +4,7 @@
 		<VisibleVars>
 			<Var id="DomovoiTidyNow" displayName="Tidy up now (when this menu closes)" displayType="BUTTON" tags="nonLocalizedName"/>
 			<Var id="DomovoiOnMeditation" displayName="Tidy up when meditating" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiInventoryButton" displayName="Tidy-up button in the inventory (R3 / T)" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiEquip" displayName="Equip the best gear" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiHorse" displayName="Equip the best gear for Roach" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiRunes" displayName="Fill free sockets with runes and glyphs" displayType="TOGGLE" tags="nonLocalizedName"/>

@@ -124,3 +124,20 @@ All game-side comfort switches in one menu: `AutoApplyBladeOils`, `WeightlessIte
 `DisableDurabilityItem`, `LowHPAutoHealOn` (+ threshold). Domovoi reads and writes the game's own
 values; it keeps no copy. The game's own `AutoLoot` option (5.0, corpses only, on interaction) is
 not mirrored: Smart AutoLoot replaces it.
+
+## Smart AutoLoot settings
+
+Switch "Apply recommended Smart AutoLoot settings" (default on). Smart AutoLoot reads its options
+live from the game's option store (group `AutoLoot`), so Domovoi only sets values there, no code
+reference. Only when Smart AutoLoot is installed (`AutoLoot/AutoLootEnabled` exists). Checked on
+loading a save and when the options menu closes; only differing values are written.
+
+| Option | Value | Why |
+|---|---|---|
+| `AutoLootEnabled` | true | |
+| `TheftMode` | 1 (Never Steal) | no theft, no guards |
+| `LootQuest` | false | quest items stay in the loot window |
+| `DisableInCombat` | true | no looting during fights |
+
+HUD feed style (`HudStyle`, default 4 = right centre) and feed categories stay the player's
+choice; to be decided after the first VR test.

@@ -46,9 +46,19 @@ The domovoi lives in the mod menu and the meditation trigger; an inventory item 
 
 From the "Basic QOL (Remastered)" collection: Auto Dismantle Junk, Sell Guard, Sell Unwanted Bolts,
 More Money For Traders, Auto-Remove Read Books (sell instead of delete), Automatic
-Witcher Provisions (keep alcohol for refills; to be checked), Auto Apply Oils – Fix (to be checked:
-is the bug still present in 5.02?), Meditation Heal On All Difficulties, Craft Ready Notification and
-Merge Crown Loot Popups (summary notification).
+Witcher Provisions (keep alcohol for refills; to be checked), Meditation Heal On All Difficulties,
+Craft Ready Notification and Merge Crown Loot Popups (summary notification).
+
+Not needed: Auto Apply Oils – Fix. Its author marks it outdated; CDPR fixed the option in 5.01.
+
+## Automatic oils in 5.02
+
+- Applied on a state change (`GoToStateIfNew`), when an oil runs out (`oil.ws`), when mounting
+  (`horseRiding.ws`) and on a hit (`damageManagerProcessor.ws`), there only if the weapon has no
+  active oil for the victim's monster category.
+- `MonsterCategoryToOilNames` (`game/types.ws`) lists oils best level first; the first one in the
+  inventory is used. No bestiary check in the scripts.
+- So the game handles applying; Domovoi only has to keep oils in stock (alchemy module).
 
 ## Reading material
 

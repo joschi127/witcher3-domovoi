@@ -43,6 +43,22 @@
 			<Var id="DomovoiLoaded" displayName="Loaded marker" displayType="TOGGLE" visibilityCondition="hideAlways"/>
 			<Var id="DomovoiTestTidy" displayName="Test: tidy up after loading" displayType="TOGGLE" visibilityCondition="hideAlways"/>
 			<Var id="DomovoiTestResult" displayName="Test result" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump0" displayName="Dump 0" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump1" displayName="Dump 1" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump2" displayName="Dump 2" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump3" displayName="Dump 3" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump4" displayName="Dump 4" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump5" displayName="Dump 5" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump6" displayName="Dump 6" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump7" displayName="Dump 7" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump8" displayName="Dump 8" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump9" displayName="Dump 9" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump10" displayName="Dump 10" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump11" displayName="Dump 11" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump12" displayName="Dump 12" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump13" displayName="Dump 13" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump14" displayName="Dump 14" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiDump15" displayName="Dump 15" displayType="TOGGLE" visibilityCondition="hideAlways"/>
 		</VisibleVars>
 	</Group>
 </UserConfig>

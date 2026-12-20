@@ -163,6 +163,7 @@ function OnPlayerTickTimer( deltaTime : float )
 		config = theGame.GetInGameConfigWrapper();
 		text = Domovoi_Tidy( false );
 		text += " | upgrades: " + Domovoi_UpgradeSummary();
+		Domovoi_DumpSkills();
 		config.SetVarValue( 'Domovoi', 'DomovoiTestResult', text );
 		theGame.SaveUserSettings();
 	}

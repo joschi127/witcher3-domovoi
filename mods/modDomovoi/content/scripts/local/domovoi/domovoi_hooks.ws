@@ -19,6 +19,22 @@ function OnEnterState( prevStateName : name )
 	return result;
 }
 
+// Autosave when Geralt gets up from meditation (not when the clock merely passes time), as many
+// games do after resting. The game's own autosave rules decide whether it can save now.
+@wrapMethod( W3PlayerWitcherStateMeditation )
+function OnLeaveState( nextStateName : name )
+{
+	var result : bool;
+
+	result = wrappedMethod( nextStateName );
+
+	if ( nextStateName != 'MeditationWaiting' && Domovoi_IsOn( 'DomovoiAutosave' ) )
+	{
+		theGame.RequestAutoSave( "Domovoi: meditation", false );
+	}
+	return result;
+}
+
 // ---------------------------------------------------------------------------------------------
 // Game start or save load
 // ---------------------------------------------------------------------------------------------

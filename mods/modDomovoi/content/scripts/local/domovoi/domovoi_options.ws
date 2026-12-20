@@ -78,6 +78,7 @@ function Domovoi_WriteDefaults()
 	switches.PushBack( 'DomovoiAutoLoot' );
 	switches.PushBack( 'DomovoiCharacter' );
 	switches.PushBack( 'DomovoiMutations' );
+	switches.PushBack( 'DomovoiAutosave' );
 	for ( i = 0; i < switches.Size(); i += 1 )
 	{
 		if ( config.GetVarValue( 'Domovoi', switches[i] ) == "" )

@@ -30,7 +30,8 @@ Every module has its own switch in the in-game menu (Options → Mods → Domovo
 | No item durability | game value | Mirrors the game's own option `DisableDurabilityItem`. |
 | Auto heal | off | Mirrors the game's own option `LowHPAutoHealOn` and its threshold. |
 | Selling | on | At a merchant, one confirmation sells surplus items (junk, gear worse than the equipped). Value guard; quest items, relics and witcher sets are never sold. |
-| Notifications | on | One summary message instead of many single messages. |
+| Autosave | on | Requests an autosave when Geralt gets up from meditation; the game's own autosave rules apply. |
+| Notifications | on | What Domovoi did, one line per action, in the game's HUD message area (movable in VR with the HUD editor), not in the bottom-left notification popup. |
 
 Trigger: meditation. The domovoi lives in the mod menu; there is no inventory item.
 

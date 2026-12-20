@@ -72,7 +72,24 @@ function Domovoi_Notify( text : string )
 	{
 		return;
 	}
-	theGame.GetGuiManager().ShowNotification( "Domovoi:<br>" + text );
+	// The game's HUD message module, one message per line: unlike the notification popup
+	// (fixed in the bottom-left corner), it shows each line in full and can be moved
+	// (for example in VR with the HUD editor). Messages wait until the HUD is visible again.
+	thePlayer.DisplayHudMessage( "Domovoi: " + text );
+}
+
+function Domovoi_NotifyReport( report : CDomovoiReport )
+{
+	var i : int;
+
+	if ( !Domovoi_IsOn( 'DomovoiNotify' ) )
+	{
+		return;
+	}
+	for ( i = 0; i < report.lines.Size(); i += 1 )
+	{
+		thePlayer.DisplayHudMessage( "Domovoi: " + report.lines[i] );
+	}
 }
 
 function Domovoi_ItemDisplayName( inv : CInventoryComponent, item : SItemUniqueId ) : string
@@ -173,7 +190,7 @@ function Domovoi_Tidy( silentIfNothing : bool ) : string
 		}
 		return "nothing to do";
 	}
-	Domovoi_Notify( report.Text() );
+	Domovoi_NotifyReport( report );
 	return report.Text();
 }
 

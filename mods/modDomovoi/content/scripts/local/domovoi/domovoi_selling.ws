@@ -226,6 +226,6 @@ function Domovoi_SellSurplus()
 
 	if ( soldCount > 0 && Domovoi_IsOn( 'DomovoiNotify' ) )
 	{
-		showNotification( "Domovoi: sold " + soldCount + " items for " + earned + " crowns." );
+		Domovoi_Notify( "sold " + soldCount + " items for " + earned + " crowns." );
 	}
 }

@@ -76,6 +76,8 @@ function Domovoi_WriteDefaults()
 	switches.PushBack( 'DomovoiSell' );
 	switches.PushBack( 'DomovoiNotify' );
 	switches.PushBack( 'DomovoiAutoLoot' );
+	switches.PushBack( 'DomovoiCharacter' );
+	switches.PushBack( 'DomovoiMutations' );
 	for ( i = 0; i < switches.Size(); i += 1 )
 	{
 		if ( config.GetVarValue( 'Domovoi', switches[i] ) == "" )
@@ -86,6 +88,10 @@ function Domovoi_WriteDefaults()
 	if ( config.GetVarValue( 'Domovoi', 'DomovoiValueGuard' ) == "" )
 	{
 		config.SetVarValue( 'Domovoi', 'DomovoiValueGuard', "0" );
+	}
+	if ( config.GetVarValue( 'Domovoi', 'DomovoiBuild' ) == "" )
+	{
+		config.SetVarValue( 'Domovoi', 'DomovoiBuild', "0" );
 	}
 }
 

@@ -21,6 +21,24 @@
 			<Var id="DomovoiEquip" displayName="Equip the best gear" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiHorse" displayName="Equip the best gear for Roach" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiRunes" displayName="Fill free sockets with runes and glyphs" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiCharacter" displayName="Develop the character (skill points, skill slots)" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiBuild" displayName="Character build" displayType="OPTIONS" tags="nonLocalizedName;customNames;nonLocalized">
+				<OptionsArray>
+					<Option id="0" displayName="Sword and signs (Griffin school)">
+						<Entry varId="DomovoiBuild" value="0"/>
+					</Option>
+					<Option id="1" displayName="Sword (Wolf school)">
+						<Entry varId="DomovoiBuild" value="1"/>
+					</Option>
+					<Option id="2" displayName="Signs (Griffin school)">
+						<Entry varId="DomovoiBuild" value="2"/>
+					</Option>
+					<Option id="3" displayName="Alchemy (Manticore school)">
+						<Entry varId="DomovoiBuild" value="3"/>
+					</Option>
+				</OptionsArray>
+			</Var>
+			<Var id="DomovoiMutations" displayName="Research and equip mutations" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiAlchemy" displayName="Brew potions, oils and bombs" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiSell" displayName="Offer to sell surplus items at merchants" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiValueGuard" displayName="Never sell items worth more than (crowns)" displayType="OPTIONS" tags="nonLocalizedName;customNames;nonLocalized">

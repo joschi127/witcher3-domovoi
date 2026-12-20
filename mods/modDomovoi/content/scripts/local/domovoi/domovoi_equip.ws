@@ -38,6 +38,26 @@ function Domovoi_KeepsSet( inv : CInventoryComponent, current : SItemUniqueId, c
 	return inv.IsItemSetItem( candidate ) && inv.DetectTagOfASet( candidate ) == inv.DetectTagOfASet( current );
 }
 
+// With character development on, armour of the weight the build's school rewards counts as
+// 20 % better, so another weight is only worn when it is clearly stronger or nothing fits.
+function Domovoi_EquipScore( inv : CInventoryComponent, item : SItemUniqueId ) : float
+{
+	var stat : float;
+	var armorType : EArmorType;
+
+	stat = Domovoi_GearScore( inv, item );
+	if ( !Domovoi_IsOn( 'DomovoiCharacter' ) || !inv.IsIdValid( item ) )
+	{
+		return stat;
+	}
+	armorType = inv.GetArmorType( item );
+	if ( armorType == Domovoi_BuildArmorType() )
+	{
+		return stat * 1.2;
+	}
+	return stat;
+}
+
 function Domovoi_EquipBest( report : CDomovoiReport )
 {
 	var witcher : W3PlayerWitcher;
@@ -83,7 +103,7 @@ function Domovoi_EquipBest( report : CDomovoiReport )
 		{
 			continue;
 		}
-		stat = Domovoi_GearScore( inv, items[i] );
+		stat = Domovoi_EquipScore( inv, items[i] );
 		if ( stat > bestStat[s] )
 		{
 			best[s] = items[i];
@@ -100,7 +120,7 @@ function Domovoi_EquipBest( report : CDomovoiReport )
 		hasCurrent = witcher.GetItemEquippedOnSlot( slots[s], current ) && inv.IsIdValid( current );
 		if ( hasCurrent )
 		{
-			if ( bestStat[s] <= Domovoi_GearScore( inv, current ) )
+			if ( bestStat[s] <= Domovoi_EquipScore( inv, current ) )
 			{
 				continue;
 			}

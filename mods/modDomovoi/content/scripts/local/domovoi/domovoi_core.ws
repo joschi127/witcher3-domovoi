@@ -156,6 +156,10 @@ function Domovoi_Tidy( silentIfNothing : bool ) : string
 			Domovoi_FillSockets( report );
 		}
 	}
+	if ( Domovoi_IsOn( 'DomovoiCharacter' ) )
+	{
+		Domovoi_DevelopCharacter( report );
+	}
 	if ( Domovoi_IsOn( 'DomovoiAlchemy' ) )
 	{
 		Domovoi_Brew( report );

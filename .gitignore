@@ -1,9 +1,10 @@
 # Local notes, builds and temporary files
-local/
-tmp/
+/local/
+/tmp/
 CLAUDE.local.md
 
 # Game data that must never be committed
 *.sav
 *.settings
 *.log
+__pycache__/

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<UserConfig>
+	<Group id="Domovoi" displayName="Mods.domovoi">
+		<VisibleVars>
+			<Var id="DomovoiTidyNow" displayName="Tidy up now (when this menu closes)" displayType="BUTTON" tags="nonLocalizedName"/>
+			<Var id="DomovoiOnMeditation" displayName="Tidy up when meditating" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiEquip" displayName="Equip the best gear" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiHorse" displayName="Equip the best gear for Roach" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiRunes" displayName="Fill free sockets with runes and glyphs" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiAlchemy" displayName="Brew potions, oils and bombs" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiSell" displayName="Offer to sell surplus items at merchants" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiValueGuard" displayName="Never sell items worth more than (crowns)" displayType="OPTIONS" tags="nonLocalizedName;customNames;nonLocalized">
+				<OptionsArray>
+					<Option id="0" displayName="500">
+						<Entry varId="DomovoiValueGuard" value="500"/>
+					</Option>
+					<Option id="1" displayName="200">
+						<Entry varId="DomovoiValueGuard" value="200"/>
+					</Option>
+				</OptionsArray>
+			</Var>
+			<Var id="DomovoiNotify" displayName="Show what Domovoi did" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiGameOils" displayName="Apply blade oils automatically (game option)" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiGameWeightless" displayName="Weightless items (game option)" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiGameNoDurability" displayName="No item durability loss (game option)" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiGameAutoHeal" displayName="Auto heal at low health (game option)" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiAutoLoot" displayName="Apply recommended Smart AutoLoot settings" displayType="TOGGLE" tags="nonLocalizedName"/>
+			<Var id="DomovoiDiagnostics" displayName="Diagnostics" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiLoaded" displayName="Loaded marker" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+		</VisibleVars>
+	</Group>
+</UserConfig>

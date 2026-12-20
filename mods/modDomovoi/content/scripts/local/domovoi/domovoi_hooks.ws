@@ -1,0 +1,141 @@
+// Domovoi: where the mod hooks into the game. Annotations only, no replaced game files.
+// Events are wrapped with the "function" keyword, as the 5.x annotation compiler expects.
+
+// ---------------------------------------------------------------------------------------------
+// Meditation: tidy up when Geralt sits down to meditate
+// ---------------------------------------------------------------------------------------------
+
+@wrapMethod( W3PlayerWitcherStateMeditation )
+function OnEnterState( prevStateName : name )
+{
+	var result : bool;
+
+	result = wrappedMethod( prevStateName );
+
+	if ( prevStateName != 'MeditationWaiting' && Domovoi_IsOn( 'DomovoiOnMeditation' ) )
+	{
+		Domovoi_Tidy( true );
+	}
+	return result;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Game start or save load
+// ---------------------------------------------------------------------------------------------
+
+@wrapMethod( W3PlayerWitcher )
+function OnSpawned( spawnData : SEntitySpawnData )
+{
+	var result : bool;
+
+	result = wrappedMethod( spawnData );
+
+	Domovoi_WriteDefaults();
+	Domovoi_ApplyAutoLootRecommendations();
+	// Marker for automated tests: shows that Domovoi compiled and ran. Saved once, together
+	// with the first defaults.
+	if ( theGame.GetInGameConfigWrapper().GetVarValue( 'Domovoi', 'DomovoiLoaded' ) != "true" )
+	{
+		theGame.GetInGameConfigWrapper().SetVarValue( 'Domovoi', 'DomovoiLoaded', "true" );
+		theGame.SaveUserSettings();
+	}
+	if ( Domovoi_IsSet( 'DomovoiDiagnostics' ) )
+	{
+		Domovoi_DumpUpgrades();
+	}
+	return result;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Options menu: Domovoi's page
+// ---------------------------------------------------------------------------------------------
+
+@addField( CR4IngameMenu )
+var domovoiTidyRequested : bool;
+
+@wrapMethod( CR4IngameMenu )
+function OnConfigUI()
+{
+	var result : bool;
+
+	domovoiTidyRequested = false;
+	Domovoi_WriteDefaults();
+	Domovoi_SyncMirrorsFromGame();
+	result = wrappedMethod();
+	return result;
+}
+
+@wrapMethod( CR4IngameMenu )
+function OnButtonClicked( groupId : int, optionName : name )
+{
+	if ( optionName == 'DomovoiTidyNow' )
+	{
+		domovoiTidyRequested = true;
+		OnPlaySoundEvent( "gui_global_switch" );
+		showNotification( "Domovoi will tidy up when you close the menu." );
+		return true;
+	}
+	return wrappedMethod( groupId, optionName );
+}
+
+@wrapMethod( CR4IngameMenu )
+function OnOptionValueChanged( groupId : int, optionName : name, optionValue : string )
+{
+	var result : bool;
+	var gameOption, mirror : name;
+	var groupName : name;
+
+	result = wrappedMethod( groupId, optionName, optionValue );
+
+	groupName = mInGameConfigWrapper.GetGroupName( groupId );
+	if ( groupName == 'Domovoi' )
+	{
+		gameOption = Domovoi_MirroredOption( optionName );
+		if ( gameOption != '' )
+		{
+			// Let the game's own handler apply the option and its side effects.
+			OnOptionValueChanged( mInGameConfigWrapper.GetGroupIdx( "Accessibility" ), gameOption, optionValue );
+		}
+	}
+	else if ( groupName == 'Accessibility' )
+	{
+		mirror = Domovoi_MirrorFor( optionName );
+		if ( mirror != '' )
+		{
+			mInGameConfigWrapper.SetVarValue( 'Domovoi', mirror, optionValue );
+		}
+	}
+	return result;
+}
+
+@wrapMethod( CR4IngameMenu )
+function OnClosingMenu()
+{
+	var tidy, result : bool;
+
+	tidy = domovoiTidyRequested;
+	domovoiTidyRequested = false;
+
+	result = wrappedMethod();
+
+	Domovoi_ApplyAutoLootRecommendations();
+	if ( tidy )
+	{
+		Domovoi_Tidy( false );
+	}
+	return result;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Merchant: offer to sell surplus items once when the trade window opens
+// ---------------------------------------------------------------------------------------------
+
+@wrapMethod( CR4InventoryMenu )
+function OnConfigUI()
+{
+	var result : bool;
+
+	result = wrappedMethod();
+	Domovoi_OfferToSell();
+	return result;
+}

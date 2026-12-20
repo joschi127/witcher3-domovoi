@@ -73,6 +73,7 @@ flags loose script mods as outdated.
 |---|---|---|
 | Meditation trigger | `game/player/states/meditation/meditation.ws` | `state Meditation in W3PlayerWitcher` |
 | Equip | `game/player/playerWitcher.ws`, `game/components/inventoryComponent.ws` | `EquipItem`, `GetItemEquippedOnSlot`, `GetItemPrimaryStat`, `GetItemLevel`, set bonus helpers |
+| Roach | `game/vehicles/horse/horseManager.ws` | `GetWitcherPlayer().GetHorseManager()`: `GetItemInSlot`, `GetHorseSlotForItem`, `EquipItem`; slots `EES_HorseSaddle`, `EES_HorseBag`, `EES_HorseBlinders`, `EES_HorseTrophy` |
 | Runes and glyphs | `game/components/inventoryComponent.ws` | `GetItemEnhancementSlotsCount`, `GetItemEnhancementCount`, `EnhanceItemScript` |
 | Alchemy | `game/gameplay/alchemy/alchemyManager.ws` | `W3AlchemyManager`: recipes, `CanCookRecipe`, `CookItem` |
 | Oils | `game/player/r4Player.ws` | `SetAutoApplyOils`; option `Accessibility/AutoApplyBladeOils` (stored under `[Gameplay]`) |

@@ -20,7 +20,7 @@ Every module has its own switch in the in-game menu (Options → Mods → Domovo
 
 | Module | Default | What it does |
 |---|---|---|
-| Equip | on | Equips the best wearable item per slot (swords, armour pieces, crossbow, bolts). Keeps an active witcher set bonus. |
+| Equip | on | Equips the best wearable item per slot (swords, armour pieces, crossbow, bolts). Keeps an active witcher set bonus. Roach too: saddle, saddlebags, blinders; a trophy only into an empty slot. |
 | Runes and glyphs | on | Fills free sockets of gear that will stay for a while (equipped, close to Geralt's level, or witcher/relic gear). Never replaces runes already inserted. |
 | Alchemy | on | Brews healing potions first, then blade oils for common enemy types, at the best known level. |
 | Oils | on | Mirrors the game's own option `AutoApplyBladeOils` (Accessibility); no separate state. |

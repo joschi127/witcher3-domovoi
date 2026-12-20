@@ -77,6 +77,7 @@ flags loose script mods as outdated.
 | Runes and glyphs | `game/components/inventoryComponent.ws` | `GetItemEnhancementSlotsCount`, `GetItemEnhancementCount`, `EnhanceItemScript` |
 | Alchemy | `game/gameplay/alchemy/alchemyManager.ws` | `W3AlchemyManager`: recipes, `CanCookRecipe`, `CookItem` |
 | Oils | `game/player/r4Player.ws` | `SetAutoApplyOils`; option `Accessibility/AutoApplyBladeOils` (stored under `[Gameplay]`) |
+| Weightless items, durability | `game/components/inventoryComponent.ws`, `game/player/playerWitcher.ws`, `game/gui/main_menu/ingameMenu.ws` | options `Accessibility/WeightlessItems`, `Accessibility/DisableDurabilityItem` (new in 5.0, not in 4.04) |
 | Auto heal | `game/gameplay/effects/effects/auto/vitalityRegen.ws` | options `Accessibility/LowHPAutoHealOn`, `LowHPAutoHealThreshold` |
 | Selling | `game/gui/menus/inventoryMenu.ws` | `SellItem` (shop mode), merchant `GetMoney` / `AddMoney` |
 | Books, junk | `game/components/inventoryComponent.ws`, `game/player/playerWitcher.ws` | `IsBookRead`, dismantling |
@@ -116,3 +117,10 @@ None of these has a licence: read only.
 - How to show the merchant confirmation inside the shop menu.
 - Rules for "best" gear when stats are close (primary stat, level, set bonus).
 - Licence of this repository.
+
+## Game options Domovoi mirrors
+
+All game-side comfort switches in one menu: `AutoApplyBladeOils`, `WeightlessItems`,
+`DisableDurabilityItem`, `LowHPAutoHealOn` (+ threshold). Domovoi reads and writes the game's own
+values; it keeps no copy. The game's own `AutoLoot` option (5.0, corpses only, on interaction) is
+not mirrored: Smart AutoLoot replaces it.

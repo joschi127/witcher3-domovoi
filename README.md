@@ -24,6 +24,8 @@ Every module has its own switch in the in-game menu (Options → Mods → Domovo
 | Runes and glyphs | on | Fills free sockets of gear that will stay for a while (equipped, close to Geralt's level, or witcher/relic gear). Never replaces runes already inserted. |
 | Alchemy | on | Brews healing potions first, then blade oils for common enemy types, at the best known level. |
 | Oils | on | Mirrors the game's own option `AutoApplyBladeOils` (Accessibility); no separate state. |
+| Weightless items | on | Mirrors the game's own option `WeightlessItems` (Accessibility): no carry weight limit. |
+| No item durability | game value | Mirrors the game's own option `DisableDurabilityItem`. |
 | Auto heal | off | Mirrors the game's own option `LowHPAutoHealOn` and its threshold. |
 | Selling | on | At a merchant, one confirmation sells surplus items (junk, gear worse than the equipped). Value guard; quest items, relics and witcher sets are never sold. |
 | Notifications | on | One summary message instead of many single messages. |

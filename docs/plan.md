@@ -156,7 +156,7 @@ choice; to be decided after the first VR test.
 - Menu labels use `nonLocalizedName`; the group title needs an `en.w3strings`, written by a small
   Python encoder in `tools/`.
 
-## Idea: character development (user, 2026-12-20, not started)
+## Character development (user, 2026-12-20, implemented in 708879d)
 
 Spend free skill points and fill skill slots automatically, following one of about three selectable
 builds. Only what the player could do in the character menu: `CanLearnSkill`, `AddSkill` (spends the
@@ -166,3 +166,10 @@ from a runtime dump of the 5.x skills (name, path, sub-path, cost, max level, fl
 knowledge. Besides regular skills there are mutations (Blood and Wine: researched with skill points
 and mutagens, one equipped) and skill mutagens in the mutagen slots; whether Domovoi touches those
 is open.
+
+Decisions (user, 2026-12-20): the "special" skills are the new witcher schools (general tree); default
+build sword and signs with the Griffin school; prefer armour of the school's weight (each worn piece of
+that weight scales the school bonus: Cat light, Bear heavy, Wolf/Griffin/Manticore/Viper medium);
+include mutations, since Blood and Wine and Hearts of Stone are always part of 5.x. Skills only work in
+an unlocked slot (16 slots, unlocked by level). The skill list of 5.02 was read from a test run
+(`DomovoiTestTidy` also dumps the tree into hidden options `DomovoiDump0..15`).

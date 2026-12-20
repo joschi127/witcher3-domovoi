@@ -22,6 +22,8 @@ Every module has its own switch in the in-game menu (Options → Mods → Domovo
 |---|---|---|
 | Equip | on | Equips the best wearable item per slot (swords, armour pieces, crossbow, bolts). Keeps an active witcher set bonus. Roach too: saddle, saddlebags, blinders; a trophy only into an empty slot. |
 | Runes and glyphs | on | Fills free sockets of gear that will stay for a while (equipped, close to Geralt's level, or witcher/relic gear). Never replaces runes already inserted. |
+| Character | on | Spends free skill points along the chosen build (default: sword and signs, Griffin school; also sword/Wolf, signs/Griffin, alchemy/Manticore), reaching wanted skills through their grid neighbours, and puts the build's skills into the unlocked slots. With it on, Equip prefers medium armour, which all four schools reward. |
+| Mutations | on | Blood and Wine (always included in 5.x): once the game enables mutations, researches one of the build's colour with greater mutagens (skill points only after the build is complete) and equips it. |
 | Alchemy | on | Brews healing potions first, then blade oils for common enemy types, at the best known level. |
 | Oils | on | Mirrors the game's own option `AutoApplyBladeOils` (Accessibility); no separate state. |
 | Weightless items | on | Mirrors the game's own option `WeightlessItems` (Accessibility): no carry weight limit. |

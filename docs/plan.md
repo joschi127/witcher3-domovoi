@@ -155,3 +155,14 @@ choice; to be decided after the first VR test.
 - Value guard: 500 crowns by default, can be set to 200.
 - Menu labels use `nonLocalizedName`; the group title needs an `en.w3strings`, written by a small
   Python encoder in `tools/`.
+
+## Idea: character development (user, 2026-12-20, not started)
+
+Spend free skill points and fill skill slots automatically, following one of about three selectable
+builds. Only what the player could do in the character menu: `CanLearnSkill`, `AddSkill` (spends the
+points), `EquipSkill` into free slots; never in combat. 5.x reworked the skill tree (skills are
+flagged `isReworked` / `isUnchangedLegacy` from game data, not scripts), so the build lists must come
+from a runtime dump of the 5.x skills (name, path, sub-path, cost, max level, flags), not from 4.04
+knowledge. Besides regular skills there are mutations (Blood and Wine: researched with skill points
+and mutagens, one equipped) and skill mutagens in the mutagen slots; whether Domovoi touches those
+is open.

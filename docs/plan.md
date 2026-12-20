@@ -141,3 +141,15 @@ loading a save and when the options menu closes; only differing values are writt
 
 HUD feed style (`HudStyle`, default 4 = right centre) and feed categories stay the player's
 choice; to be decided after the first VR test.
+
+## Decisions (2026-12-20)
+
+- Trigger: a "Tidy up now" button in the mod menu (`BUTTON` option, handled in
+  `CR4IngameMenu.OnButtonClicked`; runs when the menu closes), plus automatic tidying on meditation
+  (switch, default on). Selling always happens at a merchant.
+- Alchemy: every known recipe once at the best level; healing potions first, then blade oils, then
+  other potions, then bombs. No decoctions (they use mutagens), no dyes, no substances.
+- Runes and glyphs: balanced (swords: damage and stamina; armour: protection and healing).
+- Value guard: 500 crowns by default, can be set to 200.
+- Menu labels use `nonLocalizedName`; the group title needs an `en.w3strings`, written by a small
+  Python encoder in `tools/`.

@@ -44,9 +44,10 @@ The domovoi lives in the mod menu and the meditation trigger; an inventory item 
 - No marking in advance and no saved state. When the shop opens, Domovoi computes the surplus list
   live, shows one confirmation popup ("Sell 14 items for 830 crowns?") and sells like
   `OnSellAllJunk` does (price above 0, merchant money, most valuable first).
-- Surplus: junk; weapons and armour worse than the equipped ones. Never: quest or `NoDrop` items,
-  equipped items, relics, witcher set pieces, Gwent cards, items above the value guard, junk a
-  recipe needs (Bear pelt).
+- Surplus: junk; common and master crafted weapons and armour (quality 1 and 2) worse than the
+  equipped ones. Never: magic, relic or witcher items (quality 3 and above, `GetItemQuality`),
+  quest or `NoDrop` items, equipped items, set pieces, Gwent cards, items above the value guard,
+  junk a recipe needs (Bear pelt).
 - Optional later: read books, surplus bolts. Not planned (they change the game rules): merchant
   money top-up, free dismantling of junk.
 

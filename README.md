@@ -36,9 +36,10 @@ Trigger: meditation. The domovoi lives in the mod menu; there is no inventory it
 
 [Smart AutoLoot](https://www.nexusmods.com/witcher3/mods/13035) for looting. It is an optional
 companion, not a dependency: Domovoi works without it and does not reference it in code. With the
-switch "Apply recommended Smart AutoLoot settings" (on by default), Domovoi keeps four of its
+switch "Apply recommended Smart AutoLoot settings" (on by default), Domovoi keeps some of its
 settings at safe values when it is installed: looting on, theft mode "Never Steal", quest items
-left for the loot window, no looting during combat.
+left for the loot window, no looting during combat, and a looting radius of 5 m (the default 12 m
+picks up too much).
 
 ## Requirements
 

@@ -120,7 +120,7 @@ function Domovoi_SetIfDifferent( config : CInGameConfigWrapper, group : name, op
 	return true;
 }
 
-// Enabled, never steal, leave quest items for the loot window, nothing during combat.
+// Enabled, never steal, leave quest items for the loot window, nothing during combat, 5 m radius.
 function Domovoi_ApplyAutoLootRecommendations()
 {
 	var config : CInGameConfigWrapper;
@@ -135,6 +135,14 @@ function Domovoi_ApplyAutoLootRecommendations()
 	changed = Domovoi_SetIfDifferent( config, 'AutoLoot', 'TheftMode', "1" ) || changed;
 	changed = Domovoi_SetIfDifferent( config, 'AutoLoot', 'LootQuest', "false" ) || changed;
 	changed = Domovoi_SetIfDifferent( config, 'AutoLoot', 'DisableInCombat', "true" ) || changed;
+	// A small radius: only what lies right next to Geralt. Independent category radii would
+	// override the master radius, so they stay off.
+	changed = Domovoi_SetIfDifferent( config, 'AutoLoot', 'CustomRadiiEnabled', "false" ) || changed;
+	if ( StringToFloat( config.GetVarValue( 'AutoLoot', 'AutoLootRadius' ), 0.0 ) != 5.0 )
+	{
+		config.SetVarValue( 'AutoLoot', 'AutoLootRadius', "5.0" );
+		changed = true;
+	}
 	if ( changed )
 	{
 		theGame.SaveUserSettings();

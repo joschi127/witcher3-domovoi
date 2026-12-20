@@ -138,6 +138,8 @@ loading a save and when the options menu closes; only differing values are writt
 | `TheftMode` | 1 (Never Steal) | no theft, no guards |
 | `LootQuest` | false | quest items stay in the loot window |
 | `DisableInCombat` | true | no looting during fights |
+| `AutoLootRadius` | 5.0 | the default 12 m picked up too much in play (user, 2026-12-20) |
+| `CustomRadiiEnabled` | false | per-category radii would override the 5 m |
 
 HUD feed style (`HudStyle`, default 4 = right centre) and feed categories stay the player's
 choice; to be decided after the first VR test.

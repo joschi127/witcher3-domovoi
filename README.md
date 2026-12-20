@@ -76,3 +76,7 @@ Hidden switches in the `[Domovoi]` section of `dx12user.settings`:
 - [docs/plan.md](docs/plan.md): scope, game script entry points, open questions.
 - [docs/adr/](docs/adr/): architecture decision records.
 - [docs/guidelines.md](docs/guidelines.md): rules for developers and AI agents.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

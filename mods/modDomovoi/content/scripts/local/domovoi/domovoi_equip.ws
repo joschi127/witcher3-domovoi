@@ -89,7 +89,7 @@ function Domovoi_EquipBest( report : CDomovoiReport )
 		{
 			continue;
 		}
-		if ( !Domovoi_IsGearCategory( inv.GetItemCategory( items[i] ) ) )
+		if ( !Domovoi_IsGearCategory( inv.GetItemCategory( items[i] ) ) || inv.IsItemSecondaryWeapon( items[i] ) )
 		{
 			continue;
 		}
@@ -118,7 +118,8 @@ function Domovoi_EquipBest( report : CDomovoiReport )
 			continue;
 		}
 		hasCurrent = witcher.GetItemEquippedOnSlot( slots[s], current ) && inv.IsIdValid( current );
-		if ( hasCurrent )
+		// An axe or club in the steel sword slot always makes way for a sword.
+		if ( hasCurrent && !inv.IsItemSecondaryWeapon( current ) )
 		{
 			if ( bestStat[s] <= Domovoi_EquipScore( inv, current ) )
 			{

@@ -71,7 +71,7 @@ function Domovoi_DumpSkills()
 {
 	var manager : W3PlayerAbilityManager;
 	var config : CInGameConfigWrapper;
-	var chunk, entry : string;
+	var chunk, skillLine : string;
 	var i, part, slots, unlocked : int;
 	var slotList : array< SSkillSlot >;
 	var witcher : W3PlayerWitcher;
@@ -96,14 +96,14 @@ function Domovoi_DumpSkills()
 	part = 0;
 	for ( i = 0; i < manager.Domovoi_SkillCount(); i += 1 )
 	{
-		entry = manager.Domovoi_SkillDumpEntry( i );
-		if ( StrLen( chunk ) + StrLen( entry ) > 1800 && part < 15 )
+		skillLine = manager.Domovoi_SkillDumpEntry( i );
+		if ( StrLen( chunk ) + StrLen( skillLine ) > 1800 && part < 15 )
 		{
 			config.SetVarValue( 'Domovoi', Domovoi_DumpVar( part ), chunk );
 			part += 1;
 			chunk = "";
 		}
-		chunk += entry + " ;";
+		chunk += skillLine + " ;";
 	}
 	config.SetVarValue( 'Domovoi', Domovoi_DumpVar( part ), chunk );
 }

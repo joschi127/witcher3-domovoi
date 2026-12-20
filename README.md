@@ -23,11 +23,11 @@ Every module has its own switch in the in-game menu (Options → Mods → Domovo
 | Alchemy | on | Brews healing potions first, then blade oils for common enemy types, at the best known level. |
 | Oils | on | Mirrors the game's own option `AutoApplyBladeOils` (Accessibility); no separate state. |
 | Auto heal | off | Mirrors the game's own option `LowHPAutoHealOn` and its threshold. |
-| Selling | on | Marks surplus items at the trigger; at a merchant, one confirmation sells them. Value guard for expensive items. Options: dismantle junk instead, sell read books, surplus bolts, no haggling, enough money for traders. |
+| Selling | on | Marks surplus items at the trigger; at a merchant, one confirmation sells them. Value guard for expensive items. Options: dismantle junk instead, sell read books, surplus bolts, enough money for traders. |
 | Meditation heals | on | Meditation restores health on every difficulty. |
 | Notifications | on | One summary message instead of many single messages. |
 
-Trigger: meditation. A bottled domovoi as an inventory item may follow later.
+Trigger: meditation. The domovoi lives in the mod menu; there is no inventory item.
 
 ## Recommended companion
 

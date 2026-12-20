@@ -7,7 +7,27 @@
 3. Equip.
 4. Runes and glyphs.
 5. Selling (marking, merchant confirmation, value guard, trader money, books, bolts, junk).
-6. Later: bottled domovoi as an inventory item.
+
+The domovoi lives in the mod menu and the meditation trigger; an inventory item is not planned
+(the maintainer does not mind either way, and an item needs new assets).
+
+## Selling: what the game does (5.02)
+
+- `CR4InventoryMenu.SellItem` (`game/gui/menus/inventoryMenu.ws`) hands the item to
+  `W3GuiShopInventoryComponent.ReceiveItem` (`game/gui/_old/components/guiShopInventoryComponent.ws`).
+- Whether a merchant buys an item at all is decided natively by the price:
+  `GetInventoryItemPriceModified(item, true)` below 0 means "not for sale" to this merchant
+  (for example an herbalist and a sword). The price can be asked per item before selling, so a
+  total can be shown in a confirmation.
+- The merchant's money is limited (`GetMoney`, `RemoveMoney`) unless `ShopHasInfiniteFunds()`.
+- Sell prices depend on the regional reputation (`game/gameplay/reputation/reputation.ws`,
+  multipliers 0.3 to 1.3).
+- `CanDrop`: items tagged `NoDrop` or `Quest` cannot be dropped; a tutorial locks one Thunderbolt.
+- Sold items go into the merchant's inventory (buy back is possible). Mods such as Improved
+  Merchants delete sold junk because merchant inventories grow; to be checked whether that matters
+  for load times or save size on 5.x.
+- Haggling in 5.x scripts exists only in dialogues (contract rewards), not in shops: "No More
+  Haggling" belongs to contracts, not to selling.
 
 ## Game script entry points (5.02)
 
@@ -25,7 +45,7 @@
 ## Ideas taken from other mods (ideas only, no code)
 
 From the "Basic QOL (Remastered)" collection: Auto Dismantle Junk, Sell Guard, Sell Unwanted Bolts,
-No More Haggling, More Money For Traders, Auto-Remove Read Books (sell instead of delete), Automatic
+More Money For Traders, Auto-Remove Read Books (sell instead of delete), Automatic
 Witcher Provisions (keep alcohol for refills; to be checked), Auto Apply Oils – Fix (to be checked:
 is the bug still present in 5.02?), Meditation Heal On All Difficulties, Craft Ready Notification and
 Merge Crown Loot Popups (summary notification).

@@ -138,3 +138,20 @@ function Domovoi_DumpUpgrades()
 		LogChannel( 'Domovoi', line );
 	}
 }
+
+// Names and prices of all runes and glyphs Geralt carries (for the automated test).
+function Domovoi_UpgradeSummary() : string
+{
+	var inv : CInventoryComponent;
+	var items : array< SItemUniqueId >;
+	var i : int;
+	var text : string;
+
+	inv = thePlayer.GetInventory();
+	items = inv.GetItemsByCategory( 'upgrade' );
+	for ( i = 0; i < items.Size(); i += 1 )
+	{
+		text += NameToString( inv.GetItemName( items[i] ) ) + " (" + inv.GetItemPrice( items[i] ) + "); ";
+	}
+	return text;
+}

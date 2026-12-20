@@ -139,3 +139,32 @@ function OnConfigUI()
 	Domovoi_OfferToSell();
 	return result;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Automated test (hidden switch DomovoiTestTidy): tidy up once as soon as Domovoi may act after
+// a load, and write the result to the hidden option DomovoiTestResult in the settings file.
+// ---------------------------------------------------------------------------------------------
+
+@addField( W3PlayerWitcher )
+var domovoiTestDone : bool;
+
+@wrapMethod( W3PlayerWitcher )
+function OnPlayerTickTimer( deltaTime : float )
+{
+	var result : bool;
+	var reason, text : string;
+	var config : CInGameConfigWrapper;
+
+	result = wrappedMethod( deltaTime );
+
+	if ( !domovoiTestDone && Domovoi_IsSet( 'DomovoiTestTidy' ) && Domovoi_CanAct( reason ) )
+	{
+		domovoiTestDone = true;
+		config = theGame.GetInGameConfigWrapper();
+		text = Domovoi_Tidy( false );
+		text += " | upgrades: " + Domovoi_UpgradeSummary();
+		config.SetVarValue( 'Domovoi', 'DomovoiTestResult', text );
+		theGame.SaveUserSettings();
+	}
+	return result;
+}

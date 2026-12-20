@@ -27,6 +27,8 @@
 			<Var id="DomovoiAutoLoot" displayName="Apply recommended Smart AutoLoot settings" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiDiagnostics" displayName="Diagnostics" displayType="TOGGLE" visibilityCondition="hideAlways"/>
 			<Var id="DomovoiLoaded" displayName="Loaded marker" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiTestTidy" displayName="Test: tidy up after loading" displayType="TOGGLE" visibilityCondition="hideAlways"/>
+			<Var id="DomovoiTestResult" displayName="Test result" displayType="TOGGLE" visibilityCondition="hideAlways"/>
 		</VisibleVars>
 	</Group>
 </UserConfig>

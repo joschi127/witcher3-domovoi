@@ -35,13 +35,37 @@ Trigger: meditation. The domovoi lives in the mod menu; there is no inventory it
 ## Recommended companion
 
 [Smart AutoLoot](https://www.nexusmods.com/witcher3/mods/13035) for looting. It is an optional
-companion, not a dependency: Domovoi works without it and does not reference it in code. Suggested
-setting: theft mode "Never Steal".
+companion, not a dependency: Domovoi works without it and does not reference it in code. With the
+switch "Apply recommended Smart AutoLoot settings" (on by default), Domovoi keeps four of its
+settings at safe values when it is installed: looting on, theft mode "Never Steal", quest items
+left for the loot window, no looting during combat.
 
 ## Requirements
 
 - The Witcher 3: Wild Hunt — Remastered, patch 5.01 or later (developed against 5.02).
 - No script merging needed: all hooks use annotations (`@wrapMethod`, `@addMethod`, `@addField`).
+
+## Installation
+
+Copy into the game folder (no script merging):
+
+- `mods/modDomovoi/` to `<game>/mods/modDomovoi/`
+- `bin/config/r4game/user_config_matrix/pc/modDomovoi.xml` to the same path in `<game>`
+
+The options are under Options → Mods → Domovoi. Uninstalling removes nothing from saves: Domovoi
+stores no data of its own there, only its options in the game's settings file.
+
+## Testing
+
+Hidden switches in the `[Domovoi]` section of `dx12user.settings`:
+
+- `DomovoiLoaded=true` is written on the first load: the scripts compiled and ran.
+- `DomovoiTestTidy=true` makes Domovoi tidy up once after a load and write what it did (and the
+  runes and glyphs Geralt carries) to `DomovoiTestResult`.
+- `DomovoiDiagnostics=true` logs every rune and glyph with its attributes.
+
+`strings/en.csv` is the source of `mods/modDomovoi/content/en.w3strings`:
+`python -I tools/w3strings.py encode strings/en.csv mods/modDomovoi/content/en.w3strings`.
 
 ## Documentation
 

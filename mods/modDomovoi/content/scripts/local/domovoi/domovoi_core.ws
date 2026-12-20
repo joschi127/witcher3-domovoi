@@ -124,7 +124,8 @@ function Domovoi_EquipmentLocked() : bool
 // Tidy up: equip, runes, alchemy
 // ---------------------------------------------------------------------------------------------
 
-function Domovoi_Tidy( silentIfNothing : bool )
+// Returns what Domovoi did, or why it could not act (for the automated test).
+function Domovoi_Tidy( silentIfNothing : bool ) : string
 {
 	var report : CDomovoiReport;
 	var reason : string;
@@ -135,7 +136,7 @@ function Domovoi_Tidy( silentIfNothing : bool )
 		{
 			Domovoi_Notify( "Cannot tidy up now: " + reason + "." );
 		}
-		return;
+		return "cannot act: " + reason;
 	}
 
 	report = new CDomovoiReport in theGame;
@@ -166,9 +167,10 @@ function Domovoi_Tidy( silentIfNothing : bool )
 		{
 			Domovoi_Notify( "Everything is in order." );
 		}
-		return;
+		return "nothing to do";
 	}
 	Domovoi_Notify( report.Text() );
+	return report.Text();
 }
 
 // ---------------------------------------------------------------------------------------------

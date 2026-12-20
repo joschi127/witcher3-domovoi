@@ -14,6 +14,8 @@ whatever is not needed is set aside for sale.
 
 ## Modules
 
+Domovoi only does what the player could do by hand: it does not change game rules or the economy.
+
 Every module has its own switch in the in-game menu (Options → Mods → Domovoi).
 
 | Module | Default | What it does |
@@ -24,7 +26,6 @@ Every module has its own switch in the in-game menu (Options → Mods → Domovo
 | Oils | on | Mirrors the game's own option `AutoApplyBladeOils` (Accessibility); no separate state. |
 | Auto heal | off | Mirrors the game's own option `LowHPAutoHealOn` and its threshold. |
 | Selling | on | At a merchant, one confirmation sells surplus items (junk, gear worse than the equipped). Value guard; quest items, relics and witcher sets are never sold. |
-| Meditation heals | on | Meditation restores health on every difficulty. |
 | Notifications | on | One summary message instead of many single messages. |
 
 Trigger: meditation. The domovoi lives in the mod menu; there is no inventory item.

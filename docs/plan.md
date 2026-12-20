@@ -8,8 +8,12 @@
 4. Runes and glyphs.
 5. Selling, kept simple (see below).
 
-Principle: simple and good. Small, annotated hooks; no file overrides; no persistent state in the
-save unless there is no other way.
+Principles:
+- Domovoi only does what the player could do by hand in the same situation: equip, insert runes,
+  brew, sell at a merchant. It does not change game rules or economy (no extra merchant money, no
+  free dismantling, no healing that the difficulty does not give).
+- Simple and good. Small, annotated hooks; no file overrides; no persistent state in the save
+  unless there is no other way.
 
 The domovoi lives in the mod menu and the meditation trigger; an inventory item is not planned
 (the maintainer does not mind either way, and an item needs new assets).
@@ -43,8 +47,8 @@ The domovoi lives in the mod menu and the meditation trigger; an inventory item 
 - Surplus: junk; weapons and armour worse than the equipped ones. Never: quest or `NoDrop` items,
   equipped items, relics, witcher set pieces, Gwent cards, items above the value guard, junk a
   recipe needs (Bear pelt).
-- Optional, off in the first version: merchant money top-up, read books, surplus bolts,
-  dismantling junk.
+- Optional later: read books, surplus bolts. Not planned (they change the game rules): merchant
+  money top-up, free dismantling of junk.
 
 ## Findings from other mods (read for ideas, nothing copied)
 
@@ -52,7 +56,7 @@ The domovoi lives in the mod menu and the meditation trigger; an inventory item 
 |---|---|---|
 | Sell Guard | `@replaceMethod(CR4InventoryMenu) SellItem`; popup class extending `ConfirmationPopupData`, opened with `RequestSubMenu('PopupMenu', popup)`; protects relics (quality 4), witcher set items, price ≥ 200 | The popup pattern is what the confirmation needs. Prefer `@wrapMethod` over replacing. |
 | Auto Dismantle Junk | `@wrapMethod(CInventoryComponent) OnItemAdded`; same filter as `OnSellAllJunk`; keeps Bear pelt; option defaults "unset = on" written in `CR4IngameMenu.OnConfigUI` | Clean example of annotations and option defaults. |
-| More Money For Traders | Overrides the whole `inventoryMenu.ws` to add one line: `SetMoney(5000)` when a shop opens | Whole-file override for one line: avoid. A top-up would be one small wrap. |
+| More Money For Traders | Overrides the whole `inventoryMenu.ws` to add one line: `SetMoney(5000)` when a shop opens | Whole-file override for one line: avoid. Not planned: changes the economy. |
 | Clear Sold Junk (8133) | Patch 4.03 file overrides of four game scripts; tags sold items `JustSold` (`AddItemTag`) and calls `ClearSoldItems()` when the shop opens | Outdated overrides would undo 5.x fixes. Shows that item tags can be added at run time. Buy back stays possible without it. |
 | Improved Merchants | Precompiled; options: clear low-quality gear from merchant stock, funds increase over days, sell bolts; needs Sharedutils | Merchant stock clean-up is optional; not needed for selling. |
 | Sell Unwanted Bolts | Precompiled; removes the no-sale tags from bolts; waits until no cutscene, dialogue, fade or loading screen | Do inventory changes only in gameplay. |
@@ -77,10 +81,12 @@ flags loose script mods as outdated.
 
 ## Ideas taken from other mods (ideas only, no code)
 
-From the "Basic QOL (Remastered)" collection: Auto Dismantle Junk, Sell Guard, Sell Unwanted Bolts,
-More Money For Traders, Auto-Remove Read Books (sell instead of delete), Automatic
-Witcher Provisions (keep alcohol for refills; to be checked), Meditation Heal On All Difficulties,
-Craft Ready Notification and Merge Crown Loot Popups (summary notification).
+From the "Basic QOL (Remastered)" collection: Sell Guard, Sell Unwanted Bolts, Auto-Remove Read
+Books (sell instead of delete), Automatic Witcher Provisions (keep alcohol for refills; to be
+checked), Craft Ready Notification and Merge Crown Loot Popups (summary notification).
+
+Dropped because they change game rules: Auto Dismantle Junk (free dismantling anywhere), More Money
+For Traders, Meditation Heal On All Difficulties.
 
 Not needed: Auto Apply Oils – Fix. Its author marks it outdated; CDPR fixed the option in 5.01.
 

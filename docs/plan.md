@@ -6,7 +6,10 @@
 2. Alchemy (healing potions, then oils) and the oil/auto-heal option mirrors.
 3. Equip.
 4. Runes and glyphs.
-5. Selling (marking, merchant confirmation, value guard, trader money, books, bolts, junk).
+5. Selling, kept simple (see below).
+
+Principle: simple and good. Small, annotated hooks; no file overrides; no persistent state in the
+save unless there is no other way.
 
 The domovoi lives in the mod menu and the meditation trigger; an inventory item is not planned
 (the maintainer does not mind either way, and an item needs new assets).
@@ -28,6 +31,36 @@ The domovoi lives in the mod menu and the meditation trigger; an inventory item 
   for load times or save size on 5.x.
 - Haggling in 5.x scripts exists only in dialogues (contract rewards), not in shops: "No More
   Haggling" belongs to contracts, not to selling.
+- The game already has "sell all junk": `CR4InventoryMenu.OnSellAllJunk` sells every item of
+  category `junk` that `CanDrop` allows and the merchant prices above 0, limited by the merchant's
+  money. This is the model for Domovoi's selling.
+
+## Selling: simple version
+
+- No marking in advance and no saved state. When the shop opens, Domovoi computes the surplus list
+  live, shows one confirmation popup ("Sell 14 items for 830 crowns?") and sells like
+  `OnSellAllJunk` does (price above 0, merchant money, most valuable first).
+- Surplus: junk; weapons and armour worse than the equipped ones. Never: quest or `NoDrop` items,
+  equipped items, relics, witcher set pieces, Gwent cards, items above the value guard, junk a
+  recipe needs (Bear pelt).
+- Optional, off in the first version: merchant money top-up, read books, surplus bolts,
+  dismantling junk.
+
+## Findings from other mods (read for ideas, nothing copied)
+
+| Mod | How it works | Takeaway |
+|---|---|---|
+| Sell Guard | `@replaceMethod(CR4InventoryMenu) SellItem`; popup class extending `ConfirmationPopupData`, opened with `RequestSubMenu('PopupMenu', popup)`; protects relics (quality 4), witcher set items, price ≥ 200 | The popup pattern is what the confirmation needs. Prefer `@wrapMethod` over replacing. |
+| Auto Dismantle Junk | `@wrapMethod(CInventoryComponent) OnItemAdded`; same filter as `OnSellAllJunk`; keeps Bear pelt; option defaults "unset = on" written in `CR4IngameMenu.OnConfigUI` | Clean example of annotations and option defaults. |
+| More Money For Traders | Overrides the whole `inventoryMenu.ws` to add one line: `SetMoney(5000)` when a shop opens | Whole-file override for one line: avoid. A top-up would be one small wrap. |
+| Clear Sold Junk (8133) | Patch 4.03 file overrides of four game scripts; tags sold items `JustSold` (`AddItemTag`) and calls `ClearSoldItems()` when the shop opens | Outdated overrides would undo 5.x fixes. Shows that item tags can be added at run time. Buy back stays possible without it. |
+| Improved Merchants | Precompiled; options: clear low-quality gear from merchant stock, funds increase over days, sell bolts; needs Sharedutils | Merchant stock clean-up is optional; not needed for selling. |
+| Sell Unwanted Bolts | Precompiled; removes the no-sale tags from bolts; waits until no cutscene, dialogue, fade or loading screen | Do inventory changes only in gameplay. |
+| Auto Remove Read Books | Precompiled; long exception list: contracts, notices, unique books, recipes and schematics, Gwent almanac, necromancy trophy | Reading books is risky to automate; off at first. |
+
+5.x mods may ship as `precompiled.rsblob` with an `info.json` (`gameVersion` 29) instead of loose
+scripts. Domovoi ships loose `.ws` files, like the witcher3-vr scripts; to be checked whether 5.02
+flags loose script mods as outdated.
 
 ## Game script entry points (5.02)
 

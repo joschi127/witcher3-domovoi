@@ -171,24 +171,27 @@ function OnPlayerTickTimer( deltaTime : float )
 }
 
 // ---------------------------------------------------------------------------------------------
-// Inventory: a "Domovoi: tidy up" button hint (gamepad button chosen in the menu, keyboard T)
+// Inventory: a "Domovoi: tidy up" button hint (gamepad LT, keyboard T)
 // ---------------------------------------------------------------------------------------------
 
-// R3 sorts the inventory, so the default is L3. OPTIONS store the option index.
-function Domovoi_InventoryPadCode() : string
+// The left trigger is the only free gamepad button in the inventory (R3 sorts). The game uses
+// it only on some items: hold to compare gear, and info on recipes and schematics; there it
+// keeps its game function.
+@addMethod( W3InventoryItemContext )
+function Domovoi_UsesLeftTrigger() : bool
 {
-	var value : string;
+	var category : name;
 
-	value = theGame.GetInGameConfigWrapper().GetVarValue( 'Domovoi', 'DomovoiInventoryKey' );
-	if ( value == "1" )
+	if ( !invComponentRef || !invComponentRef.IsIdValid( currentItemId ) )
 	{
-		return "gamepad_R2";
+		return false;
 	}
-	if ( value == "2" )
+	if ( invComponentRef.CanBeCompared( currentItemId ) )
 	{
-		return "gamepad_R3";
+		return true;
 	}
-	return "gamepad_L3";
+	category = invComponentRef.GetItemCategory( currentItemId );
+	return category == 'alchemy_recipe' || category == 'crafting_schematic';
 }
 
 @wrapMethod( CR4MenuBase )
@@ -198,7 +201,7 @@ function SetButtons()
 
 	if ( (CR4InventoryMenu)this && Domovoi_IsOn( 'DomovoiInventoryButton' ) )
 	{
-		binding.Gamepad_NavCode = Domovoi_InventoryPadCode();
+		binding.Gamepad_NavCode = "gamepad_L2";
 		binding.Keyboard_KeyCode = (int)IK_T;
 		binding.LocalizationKey = "Domovoi: tidy up";
 		binding.IsLocalized = true;
@@ -213,8 +216,11 @@ function OnInputHandled( NavCode : string, KeyCode : int, ActionId : int )
 {
 	var result : bool;
 	var text : string;
+	var itemContext : W3InventoryItemContext;
 
-	if ( Domovoi_IsOn( 'DomovoiInventoryButton' ) && ( NavCode == Domovoi_InventoryPadCode() || KeyCode == (int)IK_T ) )
+	itemContext = (W3InventoryItemContext)m_currentContext;
+	if ( Domovoi_IsOn( 'DomovoiInventoryButton' )
+		&& ( ( NavCode == "gamepad_L2" && !( itemContext && itemContext.Domovoi_UsesLeftTrigger() ) ) || KeyCode == (int)IK_T ) )
 	{
 		text = Domovoi_TidyInInventory();
 		if ( Domovoi_IsSet( 'DomovoiTestTidy' ) )

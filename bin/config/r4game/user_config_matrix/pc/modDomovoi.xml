@@ -4,20 +4,7 @@
 		<VisibleVars>
 			<Var id="DomovoiTidyNow" displayName="Tidy up now (when this menu closes)" displayType="BUTTON" tags="nonLocalizedName"/>
 			<Var id="DomovoiOnMeditation" displayName="Tidy up when meditating" displayType="TOGGLE" tags="nonLocalizedName"/>
-			<Var id="DomovoiInventoryButton" displayName="Tidy-up button in the inventory (keyboard T)" displayType="TOGGLE" tags="nonLocalizedName"/>
-			<Var id="DomovoiInventoryKey" displayName="Tidy-up button on the gamepad" displayType="OPTIONS" tags="nonLocalizedName;customNames;nonLocalized">
-				<OptionsArray>
-					<Option id="0" displayName="Left stick press (L3)">
-						<Entry varId="DomovoiInventoryKey" value="0"/>
-					</Option>
-					<Option id="1" displayName="Right trigger (RT)">
-						<Entry varId="DomovoiInventoryKey" value="1"/>
-					</Option>
-					<Option id="2" displayName="Right stick press (R3)">
-						<Entry varId="DomovoiInventoryKey" value="2"/>
-					</Option>
-				</OptionsArray>
-			</Var>
+			<Var id="DomovoiInventoryButton" displayName="Tidy-up button in the inventory (LT / keyboard T)" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiEquip" displayName="Equip the best gear" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiHorse" displayName="Equip the best gear for Roach" displayType="TOGGLE" tags="nonLocalizedName"/>
 			<Var id="DomovoiRunes" displayName="Fill free sockets with runes and glyphs" displayType="TOGGLE" tags="nonLocalizedName"/>

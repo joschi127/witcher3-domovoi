@@ -170,8 +170,25 @@ function OnPlayerTickTimer( deltaTime : float )
 }
 
 // ---------------------------------------------------------------------------------------------
-// Inventory: a "Domovoi: tidy up" button hint (gamepad R3, keyboard T)
+// Inventory: a "Domovoi: tidy up" button hint (gamepad button chosen in the menu, keyboard T)
 // ---------------------------------------------------------------------------------------------
+
+// R3 sorts the inventory, so the default is L3. OPTIONS store the option index.
+function Domovoi_InventoryPadCode() : string
+{
+	var value : string;
+
+	value = theGame.GetInGameConfigWrapper().GetVarValue( 'Domovoi', 'DomovoiInventoryKey' );
+	if ( value == "1" )
+	{
+		return "gamepad_R2";
+	}
+	if ( value == "2" )
+	{
+		return "gamepad_R3";
+	}
+	return "gamepad_L3";
+}
 
 @wrapMethod( CR4MenuBase )
 function SetButtons()
@@ -180,7 +197,7 @@ function SetButtons()
 
 	if ( (CR4InventoryMenu)this && Domovoi_IsOn( 'DomovoiInventoryButton' ) )
 	{
-		binding.Gamepad_NavCode = "gamepad_R3";
+		binding.Gamepad_NavCode = Domovoi_InventoryPadCode();
 		binding.Keyboard_KeyCode = (int)IK_T;
 		binding.LocalizationKey = "Domovoi: tidy up";
 		binding.IsLocalized = true;
@@ -196,7 +213,7 @@ function OnInputHandled( NavCode : string, KeyCode : int, ActionId : int )
 	var result : bool;
 	var text : string;
 
-	if ( Domovoi_IsOn( 'DomovoiInventoryButton' ) && ( NavCode == "gamepad_R3" || KeyCode == (int)IK_T ) )
+	if ( Domovoi_IsOn( 'DomovoiInventoryButton' ) && ( NavCode == Domovoi_InventoryPadCode() || KeyCode == (int)IK_T ) )
 	{
 		text = Domovoi_TidyInInventory();
 		if ( Domovoi_IsSet( 'DomovoiTestTidy' ) )
